@@ -1,26 +1,28 @@
 /* =========================================================
-   THE LAST BROADCAST — FINAL HORROR / HAUNTED RADIO THEME
+   THE LAST BROADCAST — HORROR EDITION
+   CINEMATIC 404 RADIO EXPERIENCE
    ========================================================= */
 
 :root {
-  --bg: #020303;
-  --black: #050606;
-  --panel: #090b09;
-  --panel-2: #0d100d;
+  --bg: #020202;
+  --panel: #080908;
+  --panel2: #0d0e0c;
 
-  --cream: #e8e0d2;
-  --muted: #77736c;
-  --dim: #403f3b;
+  --cream: #ddd5c8;
+  --muted: #716d67;
+  --dim: #393734;
 
-  --green: #91b77d;
-  --green-dark: #3e5737;
+  --green: #88b36e;
+  --green-soft: #557b47;
 
-  --red: #8d2929;
-  --red-bright: #df4c4c;
-  --blood: #5e1010;
+  --red: #8d2525;
+  --red-bright: #d84b4b;
 
-  --line: rgba(232, 224, 210, 0.10);
+  --blood: rgba(120, 0, 0, 0.18);
+
+  --line: rgba(220, 210, 195, 0.10);
 }
+
 
 /* =========================================================
    RESET
@@ -33,47 +35,49 @@
 }
 
 html {
-  background: #020303;
+  background: #020202;
   scroll-behavior: smooth;
 }
 
 body {
   min-height: 100vh;
-  overflow-x: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 25%,
+      rgba(100, 0, 0, 0.10),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 50% 75%,
+      rgba(40, 70, 35, 0.05),
+      transparent 45%
+    ),
+    #020202;
 
   color: var(--cream);
+
+  overflow-x: hidden;
 
   font-family:
     Georgia,
     "Times New Roman",
     serif;
-
-  background:
-    radial-gradient(
-      ellipse at 50% 30%,
-      rgba(75, 5, 5, 0.15) 0%,
-      transparent 42%
-    ),
-    radial-gradient(
-      ellipse at 50% 70%,
-      rgba(30, 60, 25, 0.07) 0%,
-      transparent 38%
-    ),
-    #020303;
-
-  position: relative;
 }
 
+
 /* =========================================================
-   HORROR ATMOSPHERE
+   CRT / HORROR ATMOSPHERE
    ========================================================= */
 
 body::before {
   content: "";
+
   position: fixed;
   inset: 0;
 
   pointer-events: none;
+
   z-index: 100;
 
   background:
@@ -85,109 +89,188 @@ body::before {
       transparent 4px
     );
 
-  opacity: 0.28;
+  opacity: 0.32;
+
   mix-blend-mode: screen;
 }
 
+
 body::after {
   content: "";
+
   position: fixed;
   inset: 0;
 
   pointer-events: none;
+
   z-index: 99;
 
   background:
     radial-gradient(
       ellipse at center,
-      transparent 28%,
-      rgba(0,0,0,0.22) 65%,
-      rgba(0,0,0,0.78) 100%
+      transparent 25%,
+      rgba(0,0,0,0.25) 65%,
+      rgba(0,0,0,0.85) 100%
     );
 
   box-shadow:
     inset 0 0 150px rgba(0,0,0,0.95);
 }
 
-/* =========================================================
-   NOISE
-   ========================================================= */
 
 .noise {
   position: fixed;
+
   inset: -50%;
 
   width: 200%;
   height: 200%;
 
-  pointer-events: none;
-  z-index: 97;
+  z-index: 98;
 
-  opacity: 0.045;
+  pointer-events: none;
+
+  opacity: 0.035;
 
   background-image:
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
 
   animation:
-    noiseMove 0.18s steps(2) infinite;
+    noiseMove 0.22s steps(2) infinite;
 }
+
 
 .scanlines {
   position: fixed;
+
   inset: 0;
 
   pointer-events: none;
-  z-index: 98;
+
+  z-index: 97;
 
   background:
     linear-gradient(
-      rgba(255,255,255,0.018) 50%,
-      rgba(0,0,0,0.07) 50%
+      rgba(255,255,255,0.015) 50%,
+      rgba(0,0,0,0.08) 50%
     );
 
-  background-size: 100% 5px;
+  background-size:
+    100% 6px;
 
-  opacity: 0.23;
+  opacity: 0.18;
 }
 
+
+.vignette {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 96;
+
+  pointer-events: none;
+
+  box-shadow:
+    inset 0 0 180px 70px rgba(0,0,0,0.95);
+}
+
+
 @keyframes noiseMove {
+
   0% {
-    transform: translate3d(0,0,0);
+    transform:
+      translate3d(0,0,0);
   }
 
   25% {
-    transform: translate3d(-2%,1%,0);
+    transform:
+      translate3d(-2%,1%,0);
   }
 
   50% {
-    transform: translate3d(1%,-2%,0);
+    transform:
+      translate3d(1%,-2%,0);
   }
 
   75% {
-    transform: translate3d(2%,2%,0);
+    transform:
+      translate3d(2%,2%,0);
   }
 
   100% {
-    transform: translate3d(0,0,0);
+    transform:
+      translate3d(0,0,0);
   }
 }
 
+
 /* =========================================================
-   MAIN PAGE
+   RANDOM GLITCH
+   ========================================================= */
+
+.glitch-flash {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 95;
+
+  pointer-events: none;
+
+  background:
+    rgba(130,0,0,0.08);
+
+  opacity: 0;
+
+  animation:
+    glitchFlash 9s infinite;
+}
+
+
+@keyframes glitchFlash {
+
+  0%,
+  91%,
+  100% {
+    opacity: 0;
+  }
+
+  92% {
+    opacity: 0.35;
+  }
+
+  92.4% {
+    opacity: 0;
+  }
+
+  93% {
+    opacity: 0.15;
+  }
+
+  93.3% {
+    opacity: 0;
+  }
+}
+
+
+/* =========================================================
+   PAGE
    ========================================================= */
 
 .page {
   position: relative;
-  z-index: 2;
 
   width: 100%;
+
   min-height: 100vh;
 
   padding:
     22px
-    clamp(18px,5vw,70px)
+    clamp(16px,5vw,70px)
     35px;
 }
+
 
 /* =========================================================
    TOP BAR
@@ -202,46 +285,53 @@ body::after {
   padding-bottom: 18px;
 
   display: flex;
+
   justify-content: space-between;
+
   align-items: center;
 
   border-bottom:
-    1px solid rgba(220,210,190,0.08);
+    1px solid var(--line);
 
   font-family: monospace;
+
   font-size: 9px;
 
   letter-spacing: 2px;
 
-  color: #55534f;
+  color: #57534d;
 }
+
 
 .brand {
   display: flex;
+
   align-items: center;
+
   gap: 9px;
 
-  color: #b9b1a5;
+  color: #88837b;
 
   font-weight: 600;
 }
 
+
 .brand-mark {
   color: var(--red-bright);
 
-  font-size: 12px;
-
   text-shadow:
-    0 0 12px rgba(224,82,82,0.75);
+    0 0 12px rgba(210,50,50,0.8);
 }
+
 
 .live-status {
   display: flex;
-  align-items: center;
-  gap: 7px;
 
-  color: #494744;
+  align-items: center;
+
+  gap: 7px;
 }
+
 
 .status-dot {
   width: 6px;
@@ -252,59 +342,25 @@ body::after {
   background: var(--red-bright);
 
   box-shadow:
-    0 0 8px rgba(224,82,82,0.8);
+    0 0 10px rgba(220,60,60,0.9);
 
   animation:
-    pulse 1.5s infinite;
+    pulse 1.6s infinite;
 }
 
+
 @keyframes pulse {
+
   0%,
   100% {
-    opacity: 0.35;
-    box-shadow:
-      0 0 5px rgba(224,82,82,0.35);
+    opacity: 0.3;
   }
 
   50% {
     opacity: 1;
-    box-shadow:
-      0 0 16px rgba(224,82,82,0.9);
   }
 }
 
-/* =========================================================
-   HORROR RED AMBIENCE
-   ========================================================= */
-
-body.signal-found {
-  background:
-    radial-gradient(
-      ellipse at 50% 45%,
-      rgba(105, 8, 8, 0.24) 0%,
-      transparent 48%
-    ),
-    radial-gradient(
-      ellipse at 50% 100%,
-      rgba(60, 10, 10, 0.14) 0%,
-      transparent 45%
-    ),
-    #020303;
-
-  animation:
-    hauntedPulse 4s ease-in-out infinite;
-}
-
-@keyframes hauntedPulse {
-  0%,
-  100% {
-    filter: brightness(0.94);
-  }
-
-  50% {
-    filter: brightness(1.03);
-  }
-}
 
 /* =========================================================
    HERO
@@ -312,64 +368,44 @@ body.signal-found {
 
 .hero {
   width: 100%;
+
   max-width: 900px;
 
   margin: 0 auto;
 
   padding:
-    clamp(55px,10vw,100px)
+    clamp(55px,10vw,105px)
     0
     60px;
 
   text-align: center;
 }
 
+
 .eyebrow {
   margin-bottom: 22px;
 
   font-family: monospace;
+
   font-size: 9px;
 
   letter-spacing: 4px;
 
-  color: #963b3b;
+  color: #a53b3b;
 
   text-shadow:
-    0 0 12px rgba(160,30,30,0.4);
-
-  animation:
-    warningFlicker 5s infinite;
+    0 0 15px rgba(160,40,40,0.35);
 }
 
-@keyframes warningFlicker {
-  0%,
-  91%,
-  100% {
-    opacity: 0.8;
-  }
-
-  92% {
-    opacity: 0.15;
-  }
-
-  93% {
-    opacity: 0.9;
-  }
-
-  95% {
-    opacity: 0.35;
-  }
-
-  96% {
-    opacity: 0.9;
-  }
-}
 
 h1 {
+  position: relative;
+
   font-size:
     clamp(52px,14vw,125px);
 
-  line-height: 0.82;
+  line-height:
+    0.82;
 
   font-weight: 400;
 
@@ -378,64 +414,66 @@ h1 {
   color: var(--cream);
 
   text-shadow:
-    0 0 35px rgba(231,223,208,0.04),
-    2px 0 rgba(130,20,20,0.10);
+    0 0 40px rgba(220,210,195,0.04);
 
   animation:
-    titleFlicker 7s infinite;
+    titleFlicker 8s infinite;
 }
 
+
 h1 em {
-  color: #b9b0a3;
+  display: block;
+
+  color: #aaa297;
 
   font-style: italic;
 
   text-shadow:
-    0 0 28px rgba(180,160,140,0.08);
+    0 0 35px rgba(180,150,140,0.06);
 }
 
+
 @keyframes titleFlicker {
+
   0%,
-  88%,
+  94%,
   100% {
     opacity: 1;
-    transform: translateX(0);
   }
 
-  89% {
-    opacity: 0.55;
-    transform: translateX(-1px);
-  }
-
-  90% {
-    opacity: 1;
+  95% {
+    opacity: 0.72;
     transform: translateX(1px);
   }
 
-  91% {
-    opacity: 0.72;
+  96% {
+    opacity: 1;
   }
 
-  92% {
-    opacity: 1;
+  97% {
+    opacity: 0.82;
   }
 }
 
+
 .intro {
-  max-width: 470px;
+  max-width: 480px;
 
-  margin: 30px auto 42px;
+  margin:
+    30px auto
+    42px;
 
-  color: #68645e;
+  color: #67625d;
 
   font-family: monospace;
 
-  font-size: 11px;
+  font-size: 10px;
 
   line-height: 1.9;
 
-  letter-spacing: 0.6px;
+  letter-spacing: 0.7px;
 }
+
 
 /* =========================================================
    RADIO SHELL
@@ -445,6 +483,7 @@ h1 em {
   position: relative;
 
   width: 100%;
+
   max-width: 590px;
 
   margin: 0 auto;
@@ -454,29 +493,25 @@ h1 em {
   background:
     linear-gradient(
       145deg,
-      #141511 0%,
-      #070807 48%,
-      #0e0f0d 100%
+      #151511 0%,
+      #070807 50%,
+      #0d0d0b 100%
     );
 
   border:
-    1px solid rgba(220,210,190,0.13);
+    1px solid rgba(220,210,190,0.12);
 
-  border-radius: 20px;
+  border-radius: 19px;
 
   box-shadow:
-    0 40px 100px rgba(0,0,0,0.9),
-    0 0 70px rgba(100,10,10,0.07),
-    inset 0 1px rgba(255,255,255,0.05);
 
-  transform:
-    perspective(1000px)
-    rotateX(0.5deg);
+    0 45px 100px rgba(0,0,0,0.9),
 
-  transition:
-    box-shadow 0.5s ease,
-    border-color 0.5s ease;
+    0 0 70px rgba(100,0,0,0.07),
+
+    inset 0 1px rgba(255,255,255,0.04);
 }
+
 
 .radio-shell::before {
   content: "";
@@ -484,6 +519,7 @@ h1 em {
   position: absolute;
 
   top: 0;
+
   left: 12%;
   right: 12%;
 
@@ -498,19 +534,6 @@ h1 em {
     );
 }
 
-body.signal-found .radio-shell {
-  border-color:
-    rgba(150,35,35,0.28);
-
-  box-shadow:
-    0 40px 100px rgba(0,0,0,0.92),
-    0 0 45px rgba(120,10,10,0.12),
-    inset 0 1px rgba(255,255,255,0.04);
-}
-
-/* =========================================================
-   RADIO HEADER
-   ========================================================= */
 
 .radio-top {
   display: flex;
@@ -522,7 +545,7 @@ body.signal-found .radio-shell {
     3px
     15px;
 
-  color: #4e4b46;
+  color: #484640;
 
   font-family: monospace;
 
@@ -530,6 +553,7 @@ body.signal-found .radio-shell {
 
   letter-spacing: 2px;
 }
+
 
 /* =========================================================
    CRT SCREEN
@@ -541,12 +565,15 @@ body.signal-found .radio-shell {
   min-height: 285px;
 
   display: flex;
+
   flex-direction: column;
 
   align-items: center;
+
   justify-content: center;
 
-  padding: 35px 22px;
+  padding:
+    35px 22px;
 
   overflow: hidden;
 
@@ -555,109 +582,68 @@ body.signal-found .radio-shell {
   background:
     radial-gradient(
       ellipse at center,
-      rgba(70,100,55,0.15),
-      transparent 63%
+      rgba(55,90,45,0.16),
+      transparent 65%
     ),
-    #070c08;
+    #060906;
 
   border:
     1px solid rgba(100,130,90,0.18);
 
   box-shadow:
+
     inset 0 0 80px rgba(0,0,0,0.95),
-    inset 0 0 25px rgba(100,150,80,0.06);
+
+    inset 0 0 25px rgba(90,140,70,0.08);
 
   animation:
-    screenBreath 5s ease-in-out infinite;
+    screenBreath 4.5s ease-in-out infinite;
 }
+
+
+@keyframes screenBreath {
+
+  0%,
+  100% {
+    filter:
+      brightness(0.82);
+  }
+
+  50% {
+    filter:
+      brightness(1);
+  }
+}
+
+
+/* =========================================================
+   SCREEN GLASS
+   ========================================================= */
 
 .radio-screen::before {
   content: "";
 
   position: absolute;
-  inset: 0;
 
-  pointer-events: none;
+  inset: 0;
 
   background:
     linear-gradient(
       90deg,
       rgba(0,0,0,0.35),
-      transparent 12%,
-      transparent 88%,
+      transparent 20%,
+      transparent 80%,
       rgba(0,0,0,0.35)
     );
 
-  z-index: 4;
-}
-
-.radio-screen::after {
-  content: "";
-
-  position: absolute;
-  inset: -20%;
-
   pointer-events: none;
 
-  background:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0px,
-      transparent 3px,
-      rgba(150,255,130,0.025) 4px
-    );
-
-  opacity: 0.7;
-
-  animation:
-    screenScan 0.8s linear infinite;
+  z-index: 5;
 }
 
-@keyframes screenScan {
-  from {
-    transform: translateY(0);
-  }
-
-  to {
-    transform: translateY(8px);
-  }
-}
-
-@keyframes screenBreath {
-  0%,
-  100% {
-    filter: brightness(0.88);
-  }
-
-  50% {
-    filter: brightness(1);
-  }
-}
-
-body.signal-found .radio-screen {
-  animation:
-    screenHaunt 3.5s ease-in-out infinite;
-}
-
-@keyframes screenHaunt {
-  0%,
-  100% {
-    box-shadow:
-      inset 0 0 80px rgba(0,0,0,0.95),
-      inset 0 0 25px rgba(100,150,80,0.06),
-      0 0 0 rgba(150,20,20,0);
-  }
-
-  50% {
-    box-shadow:
-      inset 0 0 80px rgba(0,0,0,0.95),
-      inset 0 0 30px rgba(100,150,80,0.08),
-      0 0 35px rgba(120,15,15,0.07);
-  }
-}
 
 /* =========================================================
-   SCREEN GLOW
+   GREEN SCREEN GLOW
    ========================================================= */
 
 .screen-glow {
@@ -669,12 +655,160 @@ body.signal-found .radio-screen {
   border-radius: 50%;
 
   background:
-    rgba(100,150,80,0.035);
+    rgba(90,150,70,0.045);
 
-  filter: blur(42px);
+  filter:
+    blur(45px);
 
   pointer-events: none;
 }
+
+
+/* =========================================================
+   HORROR SHADOW
+   ========================================================= */
+
+.shadow-figure {
+  position: absolute;
+
+  left: 50%;
+
+  top: 50%;
+
+  width: 105px;
+  height: 155px;
+
+  transform:
+    translate(-50%,-50%);
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(0,0,0,0.62) 0%,
+      rgba(0,0,0,0.38) 48%,
+      transparent 72%
+    );
+
+  filter:
+    blur(2px);
+
+  animation:
+    figureAppear 13s infinite;
+}
+
+
+.shadow-figure::before {
+  content: "";
+
+  position: absolute;
+
+  width: 70px;
+  height: 85px;
+
+  left: 50%;
+  top: 18px;
+
+  transform:
+    translateX(-50%);
+
+  border-radius:
+    48% 48% 42% 42%;
+
+  background:
+    rgba(0,0,0,0.62);
+
+  filter:
+    blur(3px);
+}
+
+
+.shadow-figure::after {
+  content: "";
+
+  position: absolute;
+
+  width: 110px;
+  height: 80px;
+
+  left: 50%;
+  bottom: 0;
+
+  transform:
+    translateX(-50%);
+
+  border-radius:
+    50% 50% 0 0;
+
+  background:
+    rgba(0,0,0,0.48);
+
+  filter:
+    blur(5px);
+}
+
+
+.eye {
+  position: absolute;
+
+  top: 52px;
+
+  width: 4px;
+  height: 2px;
+
+  background:
+    rgba(180,30,30,0.85);
+
+  box-shadow:
+    0 0 8px rgba(200,30,30,0.8);
+
+  z-index: 3;
+}
+
+
+.eye-left {
+  left: 36px;
+}
+
+
+.eye-right {
+  right: 36px;
+}
+
+
+@keyframes figureAppear {
+
+  0%,
+  48%,
+  55%,
+  100% {
+    opacity: 0;
+  }
+
+  49% {
+    opacity: 0.12;
+  }
+
+  50% {
+    opacity: 0.28;
+  }
+
+  51% {
+    opacity: 0.05;
+  }
+
+  53% {
+    opacity: 0.22;
+  }
+
+  54% {
+    opacity: 0;
+  }
+}
+
 
 /* =========================================================
    FREQUENCY
@@ -682,7 +816,8 @@ body.signal-found .radio-screen {
 
 .frequency-label {
   position: relative;
-  z-index: 5;
+
+  z-index: 10;
 
   margin-bottom: 8px;
 
@@ -692,12 +827,14 @@ body.signal-found .radio-screen {
 
   letter-spacing: 4px;
 
-  color: #455840;
+  color: #40533b;
 }
+
 
 #frequency {
   position: relative;
-  z-index: 5;
+
+  z-index: 10;
 
   font-family: monospace;
 
@@ -711,37 +848,21 @@ body.signal-found .radio-screen {
   color: var(--green);
 
   text-shadow:
-    0 0 8px rgba(145,183,125,0.55),
-    0 0 25px rgba(100,160,90,0.22),
-    0 0 55px rgba(80,130,70,0.08);
 
-  animation:
-    frequencyFlicker 4.5s infinite;
+    0 0 8px rgba(145,183,125,0.5),
+
+    0 0 30px rgba(80,140,70,0.25);
 }
 
-@keyframes frequencyFlicker {
-  0%,
-  93%,
-  100% {
-    opacity: 1;
-  }
-
-  94% {
-    opacity: 0.65;
-  }
-
-  95% {
-    opacity: 1;
-  }
-}
 
 #frequency span {
   font-size: 13px;
 
   letter-spacing: 2px;
 
-  color: #55704c;
+  color: #46613e;
 }
+
 
 /* =========================================================
    WAVEFORM
@@ -749,46 +870,53 @@ body.signal-found .radio-screen {
 
 .waveform {
   position: relative;
-  z-index: 5;
 
-  margin-top: 25px;
+  z-index: 10;
 
   width: 100%;
+
+  margin-top: 25px;
 
   overflow: hidden;
 
   white-space: nowrap;
 
-  color: #668c5a;
+  color: #5c8252;
 
   font-family: monospace;
 
-  font-size: 15px;
+  font-size: 14px;
 
   letter-spacing: 2px;
 
-  opacity: 0.85;
+  opacity: 0.8;
 
   text-shadow:
-    0 0 12px rgba(100,150,80,0.35);
+    0 0 12px rgba(90,150,80,0.35);
 
   animation:
-    waveMove 1.2s linear infinite;
+    waveMove 1s linear infinite;
 }
 
+
 @keyframes waveMove {
+
   0% {
-    transform: translateX(0);
+    transform:
+      translateX(0);
   }
 
   50% {
-    transform: translateX(-4px);
+    transform:
+      translateX(-5px);
   }
 
   100% {
-    transform: translateX(0);
+    transform:
+      translateX(0);
   }
 }
+
 
 /* =========================================================
    SIGNAL STATE
@@ -796,7 +924,8 @@ body.signal-found .radio-screen {
 
 .signal-state {
   position: relative;
-  z-index: 5;
+
+  z-index: 10;
 
   margin-top: 23px;
 
@@ -806,55 +935,77 @@ body.signal-found .radio-screen {
 
   letter-spacing: 3px;
 
-  color: #4e574b;
+  color: #4f5b4a;
 
   transition:
     color 0.3s ease,
     text-shadow 0.3s ease;
 }
 
+
 .signal-state.weak {
-  color: #a66b55;
+  color: #9c6767;
 
   text-shadow:
-    0 0 10px rgba(170,80,50,0.3);
-
-  animation:
-    weakSignal 0.7s infinite;
+    0 0 10px rgba(170,60,60,0.3);
 }
 
-@keyframes weakSignal {
-  0%,
-  100% {
-    opacity: 0.5;
-  }
-
-  50% {
-    opacity: 1;
-  }
-}
 
 .signal-state.locked {
-  color: var(--red-bright);
+  color: #c94b4b;
 
   text-shadow:
-    0 0 8px rgba(220,60,60,0.55),
-    0 0 20px rgba(180,20,20,0.25);
+    0 0 12px rgba(220,60,60,0.65);
+}
+
+
+/* =========================================================
+   WARNING
+   ========================================================= */
+
+.screen-warning {
+  position: absolute;
+
+  right: 15px;
+
+  top: 14px;
+
+  z-index: 10;
+
+  font-family: monospace;
+
+  font-size: 6px;
+
+  letter-spacing: 2px;
+
+  color: rgba(130,50,50,0.28);
 
   animation:
-    lockedSignal 1.8s infinite;
+    warningFlicker 6s infinite;
 }
 
-@keyframes lockedSignal {
+
+@keyframes warningFlicker {
+
   0%,
+  80%,
   100% {
-    opacity: 0.65;
+    opacity: 0.15;
   }
 
-  50% {
+  82% {
     opacity: 1;
   }
+
+  83% {
+    opacity: 0.1;
+  }
+
+  85% {
+    opacity: 0.8;
+  }
 }
+
 
 /* =========================================================
    TIMECODE
@@ -877,8 +1028,9 @@ body.signal-found .radio-screen {
 
   letter-spacing: 2px;
 
-  color: #414940;
+  color: #394237;
 }
+
 
 /* =========================================================
    CONTROLS
@@ -888,6 +1040,7 @@ body.signal-found .radio-screen {
   display: flex;
 
   align-items: center;
+
   justify-content: center;
 
   gap: 30px;
@@ -898,11 +1051,10 @@ body.signal-found .radio-screen {
     8px;
 }
 
+
 .tune-btn {
   width: 44px;
   height: 44px;
-
-  padding: 0;
 
   border-radius: 50%;
 
@@ -912,42 +1064,40 @@ body.signal-found .radio-screen {
   background:
     linear-gradient(
       145deg,
-      #181815,
-      #070707
+      #171613,
+      #050505
     );
 
-  color: #858079;
+  color: #817c73;
 
   font-family: monospace;
 
   font-size: 21px;
 
   box-shadow:
-    0 8px 20px rgba(0,0,0,0.6);
+    0 8px 25px rgba(0,0,0,0.7);
 
   transition:
-    transform 0.15s ease,
-    border-color 0.2s ease,
-    color 0.2s ease,
-    box-shadow 0.2s ease;
+    0.15s ease;
 }
+
 
 .tune-btn:hover {
   color: var(--cream);
 
   border-color:
-    rgba(220,210,190,0.45);
+    rgba(220,210,190,0.4);
 
-  transform: translateY(-2px);
+  transform:
+    translateY(-2px);
 }
+
 
 .tune-btn:active {
-  transform: scale(0.94);
+  transform:
+    scale(0.93);
 }
 
-/* =========================================================
-   DIAL
-   ========================================================= */
 
 .dial-area {
   display: flex;
@@ -958,6 +1108,7 @@ body.signal-found .radio-screen {
 
   gap: 10px;
 }
+
 
 .dial {
   position: relative;
@@ -970,57 +1121,76 @@ body.signal-found .radio-screen {
   background:
     radial-gradient(
       circle at 35% 30%,
-      #302e27 0%,
-      #14130f 42%,
-      #070707 100%
+      #302d26 0%,
+      #12120f 45%,
+      #030303 100%
     );
 
   border:
     1px solid rgba(220,210,190,0.2);
 
   box-shadow:
-    0 8px 25px rgba(0,0,0,0.65),
-    inset 0 2px rgba(255,255,255,0.06);
+
+    0 8px 30px rgba(0,0,0,0.8),
+
+    inset 0 2px rgba(255,255,255,0.05);
 
   transition:
     transform 0.15s ease,
-    box-shadow 0.4s ease,
-    border-color 0.4s ease;
+    box-shadow 0.4s ease;
 }
+
+
+.dial.signal-dial {
+  border-color:
+    rgba(210,50,50,0.5);
+
+  box-shadow:
+
+    0 0 30px rgba(150,20,20,0.35),
+
+    inset 0 0 15px rgba(150,20,20,0.08);
+}
+
 
 .dial::before {
   content: "";
 
   position: absolute;
+
   inset: 7px;
 
   border-radius: 50%;
 
   border:
-    1px dashed rgba(220,210,190,0.13);
+    1px dashed rgba(220,210,190,0.12);
 }
+
 
 .dial-pointer {
   position: absolute;
 
   width: 2px;
+
   height: 27px;
 
   top: 11px;
+
   left: 50%;
 
   transform:
-    translateX(-50%)
-    rotate(0deg);
+    translateX(-50%);
 
   transform-origin:
     50% 27px;
 
-  background: var(--red-bright);
+  background:
+    var(--red-bright);
 
   box-shadow:
-    0 0 8px rgba(224,82,82,0.7);
+    0 0 10px rgba(224,82,82,0.8);
 }
+
 
 .dial-label {
   font-family: monospace;
@@ -1029,32 +1199,9 @@ body.signal-found .radio-screen {
 
   letter-spacing: 2px;
 
-  color: #55524c;
+  color: #494640;
 }
 
-.dial.signal-dial {
-  border-color:
-    rgba(220,60,60,0.55);
-
-  box-shadow:
-    0 0 18px rgba(170,20,20,0.25),
-    0 8px 25px rgba(0,0,0,0.65),
-    inset 0 0 12px rgba(120,20,20,0.12);
-
-  animation:
-    dialHaunt 2s ease-in-out infinite;
-}
-
-@keyframes dialHaunt {
-  0%,
-  100% {
-    filter: brightness(0.9);
-  }
-
-  50% {
-    filter: brightness(1.12);
-  }
-}
 
 /* =========================================================
    INSTRUCTION
@@ -1069,19 +1216,18 @@ body.signal-found .radio-screen {
 
   letter-spacing: 2px;
 
-  color: #4a4843;
+  color: #44413d;
 
   line-height: 2;
 
   text-transform: uppercase;
 }
 
-.instruction span {
-  color: var(--red-bright);
 
-  text-shadow:
-    0 0 8px rgba(180,40,40,0.3);
+.instruction span {
+  color: #8e2929;
 }
+
 
 /* =========================================================
    TRANSMISSION
@@ -1091,91 +1237,57 @@ body.signal-found .radio-screen {
   display: none;
 
   width: 100%;
+
   max-width: 590px;
 
-  margin: 45px auto 0;
+  margin:
+    45px auto
+    0;
 
-  padding: 30px 25px;
+  padding:
+    32px 25px;
 
   text-align: left;
 
   border-top:
-    1px solid rgba(184,60,60,0.4);
+    1px solid rgba(160,40,40,0.45);
 
   border-bottom:
-    1px solid rgba(184,60,60,0.24);
+    1px solid rgba(120,30,30,0.25);
 
   background:
     linear-gradient(
       90deg,
       rgba(100,0,0,0.15),
-      rgba(30,0,0,0.04),
+      rgba(30,0,0,0.03),
       transparent
     );
 
-  position: relative;
-
-  overflow: hidden;
+  box-shadow:
+    0 0 60px rgba(90,0,0,0.04);
 
   animation:
     revealTransmission 1.2s ease forwards;
 }
 
-.transmission.visible,
+
 .transmission.revealed {
   display: block;
 }
 
-/* Horror scan through transmission */
-
-.transmission::before {
-  content: "";
-
-  position: absolute;
-
-  top: -100%;
-  left: 0;
-
-  width: 100%;
-  height: 40%;
-
-  background:
-    linear-gradient(
-      transparent,
-      rgba(170,40,40,0.07),
-      transparent
-    );
-
-  animation:
-    transmissionScan 4s linear infinite;
-
-  pointer-events: none;
-}
-
-@keyframes transmissionScan {
-  0% {
-    top: -40%;
-  }
-
-  100% {
-    top: 120%;
-  }
-}
 
 .transmission-line {
   margin-bottom: 20px;
 
-  color: var(--red-bright);
+  color: #b73d3d;
 
   font-family: monospace;
 
   font-size: 8px;
 
   letter-spacing: 3px;
-
-  text-shadow:
-    0 0 10px rgba(200,50,50,0.35);
 }
+
 
 .transmission h2 {
   margin-bottom: 15px;
@@ -1190,34 +1302,16 @@ body.signal-found .radio-screen {
   color: var(--cream);
 
   text-shadow:
-    0 0 25px rgba(220,220,210,0.04);
-
-  animation:
-    messageFlicker 6s infinite;
+    0 0 30px rgba(220,210,190,0.04);
 }
 
-@keyframes messageFlicker {
-  0%,
-  94%,
-  100% {
-    opacity: 1;
-  }
-
-  95% {
-    opacity: 0.35;
-  }
-
-  96% {
-    opacity: 1;
-  }
-}
 
 .transmission p {
   max-width: 470px;
 
-  margin-bottom: 25px;
+  margin-bottom: 18px;
 
-  color: #77716b;
+  color: #77716a;
 
   font-family: monospace;
 
@@ -1226,16 +1320,78 @@ body.signal-found .radio-screen {
   line-height: 1.8;
 }
 
+
+/* =========================================================
+   SECRET MESSAGE
+   ========================================================= */
+
+.secret-message {
+  margin:
+    0 0 25px;
+
+  color: #8d2929;
+
+  font-family: monospace;
+
+  font-size: 8px;
+
+  letter-spacing: 3px;
+
+  opacity: 0;
+
+  transform:
+    translateY(4px);
+
+  animation:
+    secretReveal 4s 0.8s forwards;
+}
+
+
+@keyframes secretReveal {
+
+  0% {
+    opacity: 0;
+  }
+
+  55% {
+    opacity: 0;
+  }
+
+  70% {
+    opacity: 0.8;
+  }
+
+  72% {
+    opacity: 0.15;
+  }
+
+  75% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0.85;
+    transform:
+      translateY(0);
+  }
+}
+
+
+/* =========================================================
+   LISTEN BUTTON
+   ========================================================= */
+
 .listen-btn {
-  padding: 13px 17px;
+  padding:
+    13px 17px;
 
   border:
     1px solid rgba(184,60,60,0.45);
 
-  color: #c97878;
+  color: #c46c6c;
 
   background:
-    rgba(80,0,0,0.09);
+    rgba(80,0,0,0.08);
 
   font-family: monospace;
 
@@ -1243,50 +1399,46 @@ body.signal-found .radio-screen {
 
   letter-spacing: 2px;
 
+  cursor: pointer;
+
   transition:
-    all 0.25s ease;
+    0.25s ease;
 }
+
 
 .listen-btn:hover {
-  background:
-    rgba(184,60,60,0.18);
-
   color: var(--cream);
 
+  background:
+    rgba(184,60,60,0.16);
+
   box-shadow:
-    0 0 25px rgba(184,60,60,0.1);
+    0 0 25px rgba(184,60,60,0.10);
 }
+
 
 .listen-btn.playing {
-  color: #e5a0a0;
+  color: #e4b3b3;
 
   border-color:
-    rgba(220,80,80,0.65);
+    rgba(220,70,70,0.7);
 
   box-shadow:
-    0 0 22px rgba(160,20,20,0.18);
-
-  animation:
-    buttonPulse 0.9s infinite;
+    0 0 25px rgba(190,40,40,0.18);
 }
 
-@keyframes buttonPulse {
-  0%,
-  100% {
-    opacity: 0.65;
-  }
 
-  50% {
-    opacity: 1;
-  }
-}
+/* =========================================================
+   TRANSMISSION REVEAL
+   ========================================================= */
 
 @keyframes revealTransmission {
+
   from {
     opacity: 0;
 
     transform:
-      translateY(15px);
+      translateY(20px);
   }
 
   to {
@@ -1296,6 +1448,7 @@ body.signal-found .radio-screen {
       translateY(0);
   }
 }
+
 
 /* =========================================================
    HOME
@@ -1317,21 +1470,22 @@ body.signal-found .radio-screen {
   text-decoration: none;
 
   border-bottom:
-    1px solid rgba(220,210,190,0.13);
+    1px solid rgba(220,210,190,0.12);
 
   padding-bottom: 5px;
 
   transition:
-    color 0.25s ease,
-    border-color 0.25s ease;
+    0.25s ease;
 }
+
 
 .home-link:hover {
   color: var(--cream);
 
   border-color:
-    rgba(220,210,190,0.5);
+    rgba(220,210,190,0.4);
 }
+
 
 /* =========================================================
    FOOTER
@@ -1339,6 +1493,7 @@ body.signal-found .radio-screen {
 
 .footer {
   width: 100%;
+
   max-width: 1100px;
 
   margin: 0 auto;
@@ -1346,13 +1501,13 @@ body.signal-found .radio-screen {
   padding-top: 20px;
 
   border-top:
-    1px solid rgba(220,210,190,0.07);
+    1px solid var(--line);
 
   display: flex;
 
   justify-content: space-between;
 
-  color: #33322f;
+  color: #292825;
 
   font-family: monospace;
 
@@ -1360,6 +1515,114 @@ body.signal-found .radio-screen {
 
   letter-spacing: 2px;
 }
+
+
+/* =========================================================
+   GHOST TEXT
+   ========================================================= */
+
+.ghost-text {
+  position: fixed;
+
+  left: 50%;
+
+  top: 50%;
+
+  transform:
+    translate(-50%,-50%);
+
+  z-index: 94;
+
+  pointer-events: none;
+
+  color: rgba(130,30,30,0.035);
+
+  font-family: monospace;
+
+  font-size: 8px;
+
+  letter-spacing: 8px;
+
+  white-space: nowrap;
+
+  animation:
+    ghostFlicker 17s infinite;
+}
+
+
+@keyframes ghostFlicker {
+
+  0%,
+  72%,
+  100% {
+    opacity: 0;
+  }
+
+  73% {
+    opacity: 1;
+  }
+
+  73.3% {
+    opacity: 0;
+  }
+
+  74% {
+    opacity: 0.6;
+  }
+
+  74.4% {
+    opacity: 0;
+  }
+}
+
+
+/* =========================================================
+   SIGNAL FOUND — GLOBAL HORROR STATE
+   ========================================================= */
+
+body.signal-found {
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(100,0,0,0.15),
+      transparent 50%
+    ),
+    #020202;
+}
+
+
+body.signal-found .radio-screen {
+  box-shadow:
+
+    inset 0 0 90px rgba(0,0,0,0.95),
+
+    inset 0 0 30px rgba(130,30,30,0.10),
+
+    0 0 35px rgba(100,0,0,0.08);
+}
+
+
+body.signal-found .screen-warning {
+  color:
+    rgba(200,50,50,0.65);
+
+  animation:
+    warningFound 1.1s infinite;
+}
+
+
+@keyframes warningFound {
+
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
 
 /* =========================================================
    MOBILE
@@ -1374,34 +1637,40 @@ body.signal-found .radio-screen {
       28px;
   }
 
+
   .topbar {
     font-size: 7px;
+
     letter-spacing: 1.5px;
   }
 
-  .brand {
-    gap: 6px;
-  }
 
   .live-status {
     font-size: 7px;
   }
 
+
   .hero {
-    padding-top: 55px;
+    padding-top:
+      55px;
   }
+
 
   .eyebrow {
     font-size: 7px;
+
     letter-spacing: 2px;
   }
+
 
   h1 {
     font-size:
       clamp(48px,15vw,78px);
 
-    letter-spacing: -3px;
+    letter-spacing:
+      -3px;
   }
+
 
   .intro {
     margin-top: 25px;
@@ -1411,23 +1680,21 @@ body.signal-found .radio-screen {
     line-height: 1.85;
   }
 
+
   .radio-shell {
     padding: 13px;
 
     border-radius: 15px;
   }
 
+
   .radio-screen {
     min-height: 260px;
 
     padding:
-      25px
-      15px;
+      25px 15px;
   }
 
-  .frequency-label {
-    font-size: 7px;
-  }
 
   #frequency {
     font-size: 47px;
@@ -1435,11 +1702,13 @@ body.signal-found .radio-screen {
     letter-spacing: 3px;
   }
 
+
   .waveform {
     font-size: 11px;
 
     letter-spacing: 1px;
   }
+
 
   .controls {
     gap: 20px;
@@ -1447,34 +1716,49 @@ body.signal-found .radio-screen {
     padding-top: 20px;
   }
 
+
   .tune-btn {
     width: 40px;
     height: 40px;
   }
+
 
   .dial {
     width: 68px;
     height: 68px;
   }
 
+
   .dial-pointer {
     height: 24px;
   }
 
+
   .transmission {
-    padding: 25px 18px;
+    padding:
+      25px 18px;
   }
+
 
   .transmission h2 {
     font-size: 30px;
   }
+
 
   .footer {
     font-size: 6px;
 
     letter-spacing: 1px;
   }
+
+
+  .ghost-text {
+    font-size: 6px;
+
+    letter-spacing: 5px;
+  }
 }
+
 
 /* =========================================================
    REDUCED MOTION
@@ -1494,4 +1778,4 @@ body.signal-found .radio-screen {
     scroll-behavior:
       auto !important;
   }
-       }
+   }
