@@ -1,15 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+  <meta name="theme-color" content="#030303">
 
-  <title>404 — The Last Broadcast</title>
+  <title>The Last Broadcast — 404</title>
 
   <link rel="stylesheet" href="style.css">
 </head>
@@ -19,9 +16,10 @@
   <!-- ATMOSPHERE -->
   <div class="noise"></div>
   <div class="scanlines"></div>
-
-  <!-- VIGNETTE -->
   <div class="vignette"></div>
+
+  <!-- RANDOM GLITCH FLASH -->
+  <div class="glitch-flash"></div>
 
   <main class="page">
 
@@ -29,13 +27,13 @@
     <header class="topbar">
 
       <div class="brand">
-        <span class="brand-mark">●</span>
-        THE LAST BROADCAST
+        <span class="brand-mark">◆</span>
+        <span>THE LAST BROADCAST</span>
       </div>
 
       <div class="live-status">
         <span class="status-dot"></span>
-        SIGNAL LOST
+        <span id="topStatus">SIGNAL LOST</span>
       </div>
 
     </header>
@@ -45,11 +43,11 @@
     <section class="hero">
 
       <div class="eyebrow">
-        HTTP 404 · STATION OFF AIR
+        HTTP 404&nbsp;&nbsp; / &nbsp;&nbsp;STATION OFF AIR
       </div>
 
       <h1>
-        The Last<br>
+        The Last
         <em>Broadcast.</em>
       </h1>
 
@@ -65,21 +63,23 @@
 
         <div class="radio-top">
 
-          <span>
-            LUNAR WEATHER SERVICE
-          </span>
+          <span>LUNAR WEATHER SERVICE</span>
 
-          <span>
-            CH. 04-A
-          </span>
+          <span>CH. 04-A</span>
 
         </div>
 
 
-        <!-- SCREEN -->
         <div class="radio-screen">
 
           <div class="screen-glow"></div>
+
+          <!-- CREEPY SHADOW -->
+          <div class="shadow-figure">
+            <span class="eye eye-left"></span>
+            <span class="eye eye-right"></span>
+          </div>
+
 
           <div class="frequency-label">
             FREQUENCY
@@ -90,19 +90,20 @@
           </div>
 
 
-          <div
-            id="waveform"
-            class="waveform"
-          >
+          <div id="waveform" class="waveform">
             ~ ∿ ~~ ∿ ~ ~
           </div>
 
 
           <div
             id="signalState"
-            class="signal-state"
-          >
+            class="signal-state">
             SCANNING FOR SIGNAL
+          </div>
+
+
+          <div class="screen-warning" id="screenWarning">
+            DO NOT ANSWER
           </div>
 
 
@@ -127,8 +128,7 @@
           <button
             id="downBtn"
             class="tune-btn"
-            aria-label="Decrease frequency"
-          >
+            aria-label="Lower frequency">
             −
           </button>
 
@@ -137,8 +137,7 @@
 
             <div
               id="dial"
-              class="dial"
-            >
+              class="dial">
 
               <div class="dial-pointer"></div>
 
@@ -154,8 +153,7 @@
           <button
             id="upBtn"
             class="tune-btn"
-            aria-label="Increase frequency"
-          >
+            aria-label="Increase frequency">
             +
           </button>
 
@@ -166,40 +164,56 @@
 
       <!-- INSTRUCTION -->
       <div class="instruction">
-        <span>●</span>
-        FIND THE FREQUENCY BEFORE THE TRANSMISSION ENDS
-        <span>●</span>
+
+        <span>◆</span>
+
+        TURN THE DIAL.
+
+        FIND THE FREQUENCY.
+
+        DO NOT STAY TOO LONG.
+
+        <span>◆</span>
+
       </div>
 
 
       <!-- TRANSMISSION -->
       <section
         id="transmission"
-        class="transmission"
-      >
+        class="transmission">
 
         <div class="transmission-line">
-          ● SIGNAL LOCKED ●
+          — SIGNAL LOCKED —
         </div>
+
 
         <h2>
           Someone is still transmitting.
         </h2>
+
 
         <p id="transmissionText">
           If you can hear this,
           the station was never completely gone.
         </p>
 
-        <div class="horror-message" id="horrorMessage">
+
+        <div
+          id="secretMessage"
+          class="secret-message">
+
           WE KNOW YOU FOUND US.
+
         </div>
+
 
         <button
           id="listenBtn"
-          class="listen-btn"
-        >
+          class="listen-btn">
+
           LISTEN TO THE LAST TRANSMISSION
+
         </button>
 
       </section>
@@ -209,32 +223,39 @@
       <a
         id="homeLink"
         class="home-link"
-        href="/"
-      >
+        href="/">
+
         RETURN TO SIGNAL ORIGIN ↗
+
       </a>
-
-
-      <!-- FOOTER -->
-      <footer class="footer">
-
-        <span>
-          TRANSMISSION 404
-        </span>
-
-        <span>
-          UNKNOWN ORIGIN
-        </span>
-
-        <span>
-          40.4 MHz
-        </span>
-
-      </footer>
 
     </section>
 
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+      <span>
+        TRANSMISSION 04
+      </span>
+
+      <span>
+        UNKNOWN ORIGIN
+      </span>
+
+      <span>
+        404 / 404
+      </span>
+
+    </footer>
+
   </main>
+
+
+  <!-- GHOST TEXT -->
+  <div class="ghost-text">
+    DON'T TURN AROUND
+  </div>
 
 
   <script src="script.js"></script>
