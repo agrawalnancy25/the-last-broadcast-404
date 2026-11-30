@@ -2,36 +2,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* =========================================================
      THE LAST BROADCAST — 404
-     CINEMATIC INTERACTIVE RADIO
-     ========================================================= */
+     FINAL INTERACTIVE RADIO SYSTEM
+  ========================================================= */
 
   const frequencyEl = document.getElementById("frequency");
   const downBtn = document.getElementById("downBtn");
   const upBtn = document.getElementById("upBtn");
   const dial = document.getElementById("dial");
-
-  const signalState =
-    document.getElementById("signalState");
-
-  const timecode =
-    document.getElementById("timecode");
-
-  const transmission =
-    document.getElementById("transmission");
-
-  const listenBtn =
-    document.getElementById("listenBtn");
-
-  const homeLink =
-    document.getElementById("homeLink");
-
-  const waveform =
-    document.getElementById("waveform");
-
+  const signalState = document.getElementById("signalState");
+  const timecode = document.getElementById("timecode");
+  const transmission = document.getElementById("transmission");
+  const listenBtn = document.getElementById("listenBtn");
+  const homeLink = document.getElementById("homeLink");
 
   /* =========================================================
      SETTINGS
-     ========================================================= */
+  ========================================================= */
 
   let frequency = 39.8;
 
@@ -40,37 +26,28 @@ document.addEventListener("DOMContentLoaded", () => {
   const SECRET_FREQ = 40.4;
 
   let signalLocked = false;
-  let audioStarted = false;
   let audioContext = null;
-
-  let waveformTimer = null;
-
+  let activeNodes = [];
 
   /* =========================================================
      FREQUENCY DISPLAY
-     ========================================================= */
+  ========================================================= */
 
   function updateFrequency() {
 
-    if (!frequencyEl) return;
-
     frequencyEl.innerHTML =
-      frequency.toFixed(1) +
-      ' <span>MHz</span>';
-  }
+      `${frequency.toFixed(1)} <span>MHz</span>`;
 
+  }
 
   /* =========================================================
      SIGNAL CHECK
-     ========================================================= */
+  ========================================================= */
 
   function checkSignal() {
 
-    if (signalLocked) return;
-
     const difference =
       Math.abs(frequency - SECRET_FREQ);
-
 
     if (difference <= 0.01) {
 
@@ -93,13 +70,14 @@ document.addEventListener("DOMContentLoaded", () => {
         "SCANNING FOR SIGNAL";
 
       signalState.classList.remove("weak");
-    }
-  }
 
+    }
+
+  }
 
   /* =========================================================
      CHANGE FREQUENCY
-     ========================================================= */
+  ========================================================= */
 
   function changeFrequency(amount) {
 
@@ -110,7 +88,6 @@ document.addEventListener("DOMContentLoaded", () => {
     frequency =
       Math.round(frequency * 10) / 10;
 
-
     if (frequency > MAX_FREQ) {
       frequency = MIN_FREQ;
     }
@@ -119,20 +96,17 @@ document.addEventListener("DOMContentLoaded", () => {
       frequency = MAX_FREQ;
     }
 
-
     updateFrequency();
     rotateDial();
     checkSignal();
-  }
 
+  }
 
   /* =========================================================
      DIAL ROTATION
-     ========================================================= */
+  ========================================================= */
 
   function rotateDial() {
-
-    if (!dial) return;
 
     const percentage =
       (frequency - MIN_FREQ) /
@@ -141,123 +115,98 @@ document.addEventListener("DOMContentLoaded", () => {
     const rotation =
       -140 + (percentage * 280);
 
-    dial.style.transform =
-      `rotate(${rotation}deg)`;
-  }
+    if (dial) {
 
+      dial.style.transform =
+        `rotate(${rotation}deg)`;
+
+    }
+
+  }
 
   /* =========================================================
      UP / DOWN BUTTONS
-     ========================================================= */
+  ========================================================= */
 
-  if (upBtn) {
+  upBtn.addEventListener("click", () => {
+    changeFrequency(0.1);
+  });
 
-    upBtn.addEventListener("click", () => {
-      changeFrequency(0.1);
-    });
-
-  }
-
-
-  if (downBtn) {
-
-    downBtn.addEventListener("click", () => {
-      changeFrequency(-0.1);
-    });
-
-  }
-
+  downBtn.addEventListener("click", () => {
+    changeFrequency(-0.1);
+  });
 
   /* =========================================================
      TOUCH DIAL
-     ========================================================= */
+  ========================================================= */
 
   let startX = null;
 
+  dial.addEventListener(
+    "touchstart",
+    (event) => {
 
-  if (dial) {
+      startX =
+        event.touches[0].clientX;
 
-    dial.addEventListener(
-      "touchstart",
-      (event) => {
+    },
+    { passive: true }
+  );
 
-        startX =
-          event.touches[0].clientX;
+  dial.addEventListener(
+    "touchend",
+    (event) => {
 
-      },
-      { passive: true }
-    );
+      if (startX === null) return;
 
+      const endX =
+        event.changedTouches[0].clientX;
 
-    dial.addEventListener(
-      "touchend",
-      (event) => {
+      const movement =
+        endX - startX;
 
-        if (startX === null) return;
+      if (Math.abs(movement) > 20) {
 
-        const endX =
-          event.changedTouches[0].clientX;
-
-        const movement =
-          endX - startX;
-
-
-        if (Math.abs(movement) > 20) {
-
-          if (movement > 0) {
-
-            changeFrequency(-0.1);
-
-          } else {
-
-            changeFrequency(0.1);
-
-          }
+        if (movement > 0) {
+          changeFrequency(-0.1);
+        }
+        else {
+          changeFrequency(0.1);
         }
 
-        startX = null;
+      }
 
-      },
-      { passive: true }
-    );
+      startX = null;
 
-  }
-
+    },
+    { passive: true }
+  );
 
   /* =========================================================
      KEYBOARD
-     ========================================================= */
+  ========================================================= */
 
-  document.addEventListener(
-    "keydown",
-    (event) => {
+  document.addEventListener("keydown", (event) => {
 
-      if (
-        event.key === "ArrowRight" ||
-        event.key === "ArrowUp"
-      ) {
-
-        changeFrequency(0.1);
-
-      }
-
-
-      if (
-        event.key === "ArrowLeft" ||
-        event.key === "ArrowDown"
-      ) {
-
-        changeFrequency(-0.1);
-
-      }
-
+    if (
+      event.key === "ArrowRight" ||
+      event.key === "ArrowUp"
+    ) {
+      changeFrequency(0.1);
     }
-  );
 
+    if (
+      event.key === "ArrowLeft" ||
+      event.key === "ArrowDown"
+    ) {
+      changeFrequency(-0.1);
+    }
+
+  });
 
   /* =========================================================
      SIGNAL LOCK
-     ========================================================= */
+  ========================================================= */
 
   function lockSignal() {
 
@@ -265,69 +214,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
     signalLocked = true;
 
+    signalState.textContent =
+      "● SIGNAL LOCKED — 40.4 MHz";
 
-    /* Status */
+    signalState.classList.remove("weak");
+    signalState.classList.add("locked");
 
-    if (signalState) {
+    document.body.classList.add("signal-found");
 
-      signalState.textContent =
-        "● SIGNAL LOCKED — 40.4 MHz";
+    /* FIX:
+       CSS uses .visible, so JS also adds .visible.
+    */
+    transmission.classList.add("visible");
+    transmission.classList.add("revealed");
 
-      signalState.classList.remove("weak");
-      signalState.classList.add("locked");
+    timecode.textContent =
+      "40:40:04";
 
-    }
+    dial.classList.add("signal-dial");
 
-
-    /* Global cinematic state */
-
-    document.body.classList.add(
-      "signal-found"
-    );
-
-
-    /* Reveal transmission */
-
-    if (transmission) {
-
-      transmission.classList.add("revealed");
-      transmission.classList.add("visible");
-
-    }
-
-
-    /* Timecode */
-
-    if (timecode) {
-
-      timecode.textContent =
-        "40:40:04";
-
-    }
-
-
-    /* Dial glow */
-
-    if (dial) {
-
-      dial.classList.add(
-        "signal-dial"
-      );
-
-    }
-
-
-    /* Play discovery sound */
-
-    playDiscoverySound();
-
+    /* Start cinematic transmission audio */
+    playTransmissionSound();
 
     /* Start waveform */
-
     startWaveform();
-
-
-    /* Console Easter egg */
 
     console.log(
       "%c SIGNAL FOUND ",
@@ -337,61 +247,74 @@ document.addEventListener("DOMContentLoaded", () => {
     console.log(
       "Frequency: 40.4 MHz"
     );
+
   }
 
-
   /* =========================================================
-     CINEMATIC WAVEFORM
-     ========================================================= */
+     WAVEFORM
+  ========================================================= */
 
   function startWaveform() {
+
+    const waveform =
+      document.getElementById("waveform");
 
     if (!waveform) return;
 
     const frames = [
-
       "~ ∿ ~~ ∿ ~ ~",
-
       "∿ ~ ∿ ~~~ ∿ ~",
-
       "~~ ∿ ~ ∿ ~~ ∿",
-
       "~ ~~~ ∿ ~ ∿ ~",
-
-      "∿ ~~ ∿ ~~~ ~",
-
-      "~~~ ∿ ~~ ∿ ~"
-
+      "∿ ~~ ∿ ~~~ ~"
     ];
-
 
     let index = 0;
 
+    setInterval(() => {
 
-    if (waveformTimer) {
-      clearInterval(waveformTimer);
-    }
+      if (!signalLocked) return;
 
+      waveform.textContent =
+        frames[index];
 
-    waveformTimer =
-      setInterval(() => {
+      index =
+        (index + 1) %
+        frames.length;
 
-        if (!signalLocked) return;
+    }, 180);
 
-        waveform.textContent =
-          frames[index];
-
-        index =
-          (index + 1) %
-          frames.length;
-
-      }, 160);
   }
 
+  /* =========================================================
+     LISTEN BUTTON
+  ========================================================= */
+
+  listenBtn.addEventListener("click", () => {
+
+    if (!signalLocked) return;
+
+    playTransmissionSound();
+
+    listenBtn.textContent =
+      "TRANSMISSION PLAYING...";
+
+    listenBtn.classList.add("playing");
+
+    setTimeout(() => {
+
+      listenBtn.textContent =
+        "TRANSMISSION COMPLETE";
+
+      listenBtn.classList.remove("playing");
+
+    }, 4500);
+
+  });
 
   /* =========================================================
-     AUDIO ENGINE
-     ========================================================= */
+     CINEMATIC RADIO AUDIO
+  ========================================================= */
 
   function getAudioContext() {
 
@@ -401,187 +324,24 @@ document.addEventListener("DOMContentLoaded", () => {
         window.AudioContext ||
         window.webkitAudioContext;
 
-      if (!AudioContext) {
-        return null;
-      }
+      if (!AudioContext) return null;
 
       audioContext =
         new AudioContext();
 
     }
 
-
     if (audioContext.state === "suspended") {
       audioContext.resume();
     }
 
     return audioContext;
-  }
-
-
-  /* =========================================================
-     SIMPLE TONE
-     ========================================================= */
-
-  function tone(
-    frequencyValue,
-    duration,
-    volume = 0.035,
-    type = "sine"
-  ) {
-
-    const ctx =
-      getAudioContext();
-
-    if (!ctx) return;
-
-
-    const oscillator =
-      ctx.createOscillator();
-
-    const gain =
-      ctx.createGain();
-
-
-    oscillator.type =
-      type;
-
-    oscillator.frequency.setValueAtTime(
-      frequencyValue,
-      ctx.currentTime
-    );
-
-
-    gain.gain.setValueAtTime(
-      0.0001,
-      ctx.currentTime
-    );
-
-
-    gain.gain.exponentialRampToValueAtTime(
-      volume,
-      ctx.currentTime + 0.03
-    );
-
-
-    gain.gain.exponentialRampToValueAtTime(
-      0.0001,
-      ctx.currentTime + duration
-    );
-
-
-    oscillator.connect(gain);
-    gain.connect(ctx.destination);
-
-
-    oscillator.start();
-
-    oscillator.stop(
-      ctx.currentTime + duration + 0.05
-    );
-  }
-
-
-  /* =========================================================
-     DISCOVERY SOUND
-     ========================================================= */
-
-  function playDiscoverySound() {
-
-    if (audioStarted) return;
-
-    audioStarted = true;
-
-
-    const ctx =
-      getAudioContext();
-
-    if (!ctx) return;
-
-
-    const now =
-      ctx.currentTime;
-
-
-    /* Low radio hum */
-
-    const hum =
-      ctx.createOscillator();
-
-    const humGain =
-      ctx.createGain();
-
-
-    hum.type = "sine";
-
-    hum.frequency.setValueAtTime(
-      55,
-      now
-    );
-
-
-    humGain.gain.setValueAtTime(
-      0.0001,
-      now
-    );
-
-
-    humGain.gain.exponentialRampToValueAtTime(
-      0.025,
-      now + 0.2
-    );
-
-
-    humGain.gain.exponentialRampToValueAtTime(
-      0.0001,
-      now + 2.2
-    );
-
-
-    hum.connect(humGain);
-    humGain.connect(ctx.destination);
-
-
-    hum.start(now);
-    hum.stop(now + 2.3);
-
-
-    /* Signal lock tone */
-
-    tone(880, 0.7, 0.035, "sine");
-
-
-    setTimeout(() => {
-
-      tone(
-        440,
-        0.9,
-        0.025,
-        "triangle"
-      );
-
-    }, 180);
-
-
-    /* Final low tone */
-
-    setTimeout(() => {
-
-      tone(
-        220,
-        1.2,
-        0.018,
-        "sine"
-      );
-
-    }, 420);
 
   }
 
-
   /* =========================================================
-     TRANSMISSION AUDIO
-     ========================================================= */
+     MAIN TRANSMISSION SOUND
+  ========================================================= */
 
   function playTransmissionSound() {
 
@@ -590,192 +350,409 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!ctx) return;
 
+    stopPreviousAudio();
 
     const now =
       ctx.currentTime;
 
-
-    /* Static-like oscillator */
-
-    const osc =
-      ctx.createOscillator();
-
-    const gain =
+    const master =
       ctx.createGain();
 
-
-    osc.type =
-      "sawtooth";
-
-
-    osc.frequency.setValueAtTime(
-      90,
-      now
-    );
-
-
-    osc.frequency.exponentialRampToValueAtTime(
-      35,
-      now + 1.7
-    );
-
-
-    gain.gain.setValueAtTime(
+    master.gain.setValueAtTime(
       0.0001,
       now
     );
 
+    master.gain.exponentialRampToValueAtTime(
+      0.11,
+      now + 0.35
+    );
 
-    gain.gain.exponentialRampToValueAtTime(
+    master.gain.setValueAtTime(
+      0.11,
+      now + 3.5
+    );
+
+    master.gain.exponentialRampToValueAtTime(
+      0.0001,
+      now + 4.5
+    );
+
+    master.connect(
+      ctx.destination
+    );
+
+    activeNodes.push(master);
+
+    /* -----------------------------------------
+       LOW RADIO HUM
+    ----------------------------------------- */
+
+    const hum =
+      ctx.createOscillator();
+
+    const humGain =
+      ctx.createGain();
+
+    hum.type =
+      "sine";
+
+    hum.frequency.setValueAtTime(
+      58,
+      now
+    );
+
+    humGain.gain.setValueAtTime(
       0.018,
-      now + 0.08
+      now
     );
 
+    hum.connect(humGain);
+    humGain.connect(master);
 
-    gain.gain.exponentialRampToValueAtTime(
+    hum.start(now);
+    hum.stop(now + 4.5);
+
+    activeNodes.push(hum);
+
+    /* -----------------------------------------
+       HIGH SIGNAL TONE
+    ----------------------------------------- */
+
+    const tone =
+      ctx.createOscillator();
+
+    const toneGain =
+      ctx.createGain();
+
+    tone.type =
+      "triangle";
+
+    tone.frequency.setValueAtTime(
+      880,
+      now + 0.15
+    );
+
+    tone.frequency.exponentialRampToValueAtTime(
+      330,
+      now + 1.2
+    );
+
+    tone.frequency.setValueAtTime(
+      660,
+      now + 2.0
+    );
+
+    tone.frequency.exponentialRampToValueAtTime(
+      240,
+      now + 3.8
+    );
+
+    toneGain.gain.setValueAtTime(
       0.0001,
-      now + 1.8
+      now
     );
 
+    toneGain.gain.linearRampToValueAtTime(
+      0.045,
+      now + 0.3
+    );
 
-    osc.connect(gain);
-    gain.connect(ctx.destination);
+    toneGain.gain.setValueAtTime(
+      0.025,
+      now + 3.6
+    );
 
+    toneGain.gain.exponentialRampToValueAtTime(
+      0.0001,
+      now + 4.2
+    );
 
-    osc.start(now);
-    osc.stop(now + 1.9);
+    tone.connect(toneGain);
+    toneGain.connect(master);
 
+    tone.start(now);
+    tone.stop(now + 4.3);
 
-    /* Distorted signal beeps */
+    activeNodes.push(tone);
+
+    /* -----------------------------------------
+       RADIO STATIC
+    ----------------------------------------- */
+
+    const bufferSize =
+      ctx.sampleRate * 4.2;
+
+    const buffer =
+      ctx.createBuffer(
+        1,
+        bufferSize,
+        ctx.sampleRate
+      );
+
+    const data =
+      buffer.getChannelData(0);
+
+    for (let i = 0; i < bufferSize; i++) {
+
+      data[i] =
+        (Math.random() * 2 - 1);
+
+    }
+
+    const noise =
+      ctx.createBufferSource();
+
+    noise.buffer =
+      buffer;
+
+    const noiseFilter =
+      ctx.createBiquadFilter();
+
+    const noiseGain =
+      ctx.createGain();
+
+    noiseFilter.type =
+      "bandpass";
+
+    noiseFilter.frequency.setValueAtTime(
+      1800,
+      now
+    );
+
+    noiseFilter.Q.value =
+      0.7;
+
+    noiseGain.gain.setValueAtTime(
+      0.0001,
+      now
+    );
+
+    noiseGain.gain.linearRampToValueAtTime(
+      0.045,
+      now + 0.25
+    );
+
+    noiseGain.gain.setValueAtTime(
+      0.025,
+      now + 3.7
+    );
+
+    noiseGain.gain.exponentialRampToValueAtTime(
+      0.0001,
+      now + 4.3
+    );
+
+    noise.connect(noiseFilter);
+    noiseFilter.connect(noiseGain);
+    noiseGain.connect(master);
+
+    noise.start(now);
+    noise.stop(now + 4.3);
+
+    activeNodes.push(noise);
+
+    /* -----------------------------------------
+       DIGITAL TRANSMISSION PULSES
+    ----------------------------------------- */
+
+    const pulseTimes = [
+      0.7,
+      1.05,
+      1.42,
+      1.78,
+      2.35,
+      2.72,
+      3.08
+    ];
+
+    pulseTimes.forEach((time, index) => {
+
+      const osc =
+        ctx.createOscillator();
+
+      const gain =
+        ctx.createGain();
+
+      osc.type =
+        "square";
+
+      osc.frequency.value =
+        index % 2 === 0
+          ? 740
+          : 420;
+
+      gain.gain.setValueAtTime(
+        0.0001,
+        now + time
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.035,
+        now + time + 0.015
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        now + time + 0.09
+      );
+
+      osc.connect(gain);
+      gain.connect(master);
+
+      osc.start(
+        now + time
+      );
+
+      osc.stop(
+        now + time + 0.1
+      );
+
+      activeNodes.push(osc);
+
+    });
+
+    /* -----------------------------------------
+       DISTANT VOICE-LIKE STATIC EFFECT
+    ----------------------------------------- */
+
+    createRadioVoiceEffect(
+      ctx,
+      master,
+      now
+    );
+
+    /* -----------------------------------------
+       CLEANUP
+    ----------------------------------------- */
 
     setTimeout(() => {
 
-      tone(
-        660,
-        0.35,
-        0.025,
-        "square"
-      );
+      activeNodes = [];
 
-    }, 100);
-
-
-    setTimeout(() => {
-
-      tone(
-        330,
-        0.55,
-        0.018,
-        "triangle"
-      );
-
-    }, 450);
-
-
-    setTimeout(() => {
-
-      tone(
-        165,
-        0.8,
-        0.014,
-        "sine"
-      );
-
-    }, 850);
+    }, 4800);
 
   }
 
-
   /* =========================================================
-     LISTEN BUTTON
-     ========================================================= */
+     RADIO VOICE EFFECT
+  ========================================================= */
 
-  if (listenBtn) {
+  function createRadioVoiceEffect(
+    ctx,
+    master,
+    now
+  ) {
 
-    listenBtn.addEventListener(
-      "click",
-      () => {
+    const voiceTimes = [
+      [1.55, 0.10],
+      [1.72, 0.07],
+      [1.91, 0.12],
+      [2.14, 0.08],
+      [2.32, 0.13],
+      [2.57, 0.09],
+      [2.76, 0.14]
+    ];
 
-        if (!signalLocked) return;
+    voiceTimes.forEach(
+      ([time, duration], index) => {
 
+        const osc =
+          ctx.createOscillator();
 
-        playTransmissionSound();
+        const gain =
+          ctx.createGain();
 
+        osc.type =
+          "sawtooth";
 
-        listenBtn.textContent =
-          "TRANSMISSION PLAYING...";
+        osc.frequency.value =
+          120 +
+          (index % 3) * 35;
 
-
-        listenBtn.classList.add(
-          "playing"
+        gain.gain.setValueAtTime(
+          0.0001,
+          now + time
         );
 
-
-        document.body.classList.add(
-          "transmission-active"
+        gain.gain.linearRampToValueAtTime(
+          0.012,
+          now + time + 0.015
         );
 
+        gain.gain.exponentialRampToValueAtTime(
+          0.0001,
+          now + time + duration
+        );
 
-        setTimeout(() => {
+        osc.connect(gain);
+        gain.connect(master);
 
-          listenBtn.textContent =
-            "TRANSMISSION COMPLETE";
+        osc.start(
+          now + time
+        );
 
+        osc.stop(
+          now + time + duration
+        );
 
-          listenBtn.classList.remove(
-            "playing"
-          );
-
-        }, 3500);
+        activeNodes.push(osc);
 
       }
     );
 
   }
 
+  /* =========================================================
+     STOP PREVIOUS AUDIO
+  ========================================================= */
+
+  function stopPreviousAudio() {
+
+    activeNodes.forEach(node => {
+
+      try {
+        node.stop();
+      }
+      catch (e) {}
+
+      try {
+        node.disconnect();
+      }
+      catch (e) {}
+
+    });
+
+    activeNodes = [];
+
+  }
 
   /* =========================================================
      HOME / ESCAPE ROUTE
-     ========================================================= */
+  ========================================================= */
 
-  if (homeLink) {
+  homeLink.addEventListener("click", (event) => {
 
-    homeLink.addEventListener(
-      "click",
-      (event) => {
+    if (!signalLocked) {
 
-        if (!signalLocked) {
+      event.preventDefault();
 
-          event.preventDefault();
+      signalState.textContent =
+        "THE WAY HOME IS STILL HIDDEN";
 
+      signalState.classList.add("weak");
 
-          if (signalState) {
+      return;
 
-            signalState.textContent =
-              "THE WAY HOME IS STILL HIDDEN";
+    }
 
-            signalState.classList.add(
-              "weak"
-            );
-
-          }
-
-          return;
-
-        }
-
-      }
-    );
-
-  }
-
+  });
 
   /* =========================================================
      RANDOM TIME CODE
-     ========================================================= */
+  ========================================================= */
 
   let seconds = 4;
-
 
   setInterval(() => {
 
@@ -783,43 +760,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
     seconds++;
 
-
     const formatted =
       String(seconds % 60)
         .padStart(2, "0");
 
-
-    if (timecode) {
-
-      timecode.textContent =
-        `00:04:${formatted}`;
-
-    }
+    timecode.textContent =
+      `00:04:${formatted}`;
 
   }, 1000);
 
-
   /* =========================================================
      INITIAL STATE
-     ========================================================= */
+  ========================================================= */
 
   updateFrequency();
   rotateDial();
 
-
-  if (signalState) {
-
-    signalState.textContent =
-      "SCANNING FOR SIGNAL";
-
-  }
-
+  signalState.textContent =
+    "SCANNING FOR SIGNAL";
 
   console.log(
     "%c THE LAST BROADCAST ",
     "color:#ff5c61;font-size:20px;font-weight:bold;"
   );
-
 
   console.log(
     "Try finding the hidden frequency."
